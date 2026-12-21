@@ -274,7 +274,7 @@
       next();
     };
     try {
-      const src = `const kit=(${surfaceKit.toString()})();onmessage=()=>{const out={},buf=[];for(const k of ${JSON.stringify(names)}){out[k]=kit.SURFACES[k]();buf.push(out[k].buffer);}postMessage(out,buf);};`;
+      const src = `const kit=(${surfaceKit.toString()})();onmessage=()=>{const out={},buf=[];for(const k of Object.keys(kit.SURFACES)){out[k]=kit.SURFACES[k]();buf.push(out[k].buffer);}postMessage(out,buf);};`;
       const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
       const worker = new Worker(url);
       let settled = false;
