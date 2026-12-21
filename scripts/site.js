@@ -31,6 +31,8 @@
     let n = 0, x, y, vx, vy, hx, hy, ph, buckets = [];
     let mx = -9999, my = -9999, radius = 110;
     let running = false, visible = true, raf = 0, t0 = performance.now();
+    let cy = 0;
+    const topEl = $('.hero-top'), botEl = $('.hero-bottom');
 
     function build() {
       const rect = hero.getBoundingClientRect();
@@ -49,16 +51,23 @@
       const off = document.createElement('canvas');
       off.width = W; off.height = H;
       const o = off.getContext('2d', { willReadFrequently: true });
+      // Fit the word into the free band between the top labels and the headline,
+      // so it never sits on top of the text on short or narrow screens.
+      const bandTop = topEl ? topEl.offsetTop + topEl.offsetHeight + 16 : H * 0.15;
+      const bandBot = botEl ? botEl.offsetTop - 16 : H * 0.6;
+      const band = Math.max(80, bandBot - bandTop);
       let fs = small ? W * 0.5 : Math.min(W * 0.32, H * 0.4);
+      fs = Math.min(fs, band / 0.74);
       o.font = `700 ${fs}px Geist, ui-sans-serif, system-ui, sans-serif`;
       const tw = o.measureText('Bun').width;
       if (tw > W * 0.88) fs *= (W * 0.88) / tw;
       o.font = `700 ${fs}px Geist, ui-sans-serif, system-ui, sans-serif`;
       o.textAlign = 'center';
-      o.textBaseline = 'middle';
+      o.textBaseline = 'alphabetic';
       o.fillStyle = '#fff';
-      const cy = small ? H * 0.36 : H * 0.37;
-      o.fillText('Bun', W / 2, cy);
+      cy = bandTop + band / 2;
+      // Geist's capitals run from 0.71em above the baseline to just below it.
+      o.fillText('Bun', W / 2, cy + fs * 0.355);
 
       const data = o.getImageData(0, 0, W, H).data;
       const pts = [];
@@ -159,13 +168,15 @@
       if (e.target.closest('a, button')) return;
       burst(mx, my);
     }, { passive: true });
-    hero.addEventListener('pointerleave', () => { mx = my = -9999; });
+    const clearPointer = () => { mx = my = -9999; };
+    hero.addEventListener('pointerleave', clearPointer);
+    hero.addEventListener('pointercancel', clearPointer);
     hero.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(() => { mx = my = -9999; }, 250); });
 
-    function burst(cx = W / 2, cy = H * 0.37, power = 26) {
+    function burst(bx = W / 2, by = cy, power = 26) {
       if (reduceMotion) return;
       for (let i = 0; i < n; i++) {
-        const dx = x[i] - cx, dy = y[i] - cy;
+        const dx = x[i] - bx, dy = y[i] - by;
         const d = Math.sqrt(dx * dx + dy * dy) || 1;
         const f = power * (0.4 + Math.random() * 0.8) * Math.max(0.15, 1 - d / 420);
         vx[i] += (dx / d) * f;
@@ -205,7 +216,7 @@
       : Promise.resolve();
     fontReady.then(init, init);
 
-    return { burst: () => burst(W / 2, H * 0.37, 34) };
+    return { burst: () => burst(W / 2, cy, 34) };
   })();
 
   const hint = $('#hint-text');
@@ -442,8 +453,15 @@
     let filtered = items, sel = 0, lastFocus = null;
     function render() {
       list.innerHTML = filtered.map((it, i) =>
-        `<li role="option" data-i="${i}" class="${i === sel ? 'sel' : ''}" aria-selected="${i === sel}">${it.label}<small>${it.hint}</small></li>`
+        `<li role="option" id="pal-opt-${i}" data-i="${i}" class="${i === sel ? 'sel' : ''}" aria-selected="${i === sel}">${it.label}<small>${it.hint}</small></li>`
       ).join('') || '<li>No matches. Try “work”.</li>';
+      if (filtered.length) {
+        input.setAttribute('aria-activedescendant', `pal-opt-${sel}`);
+        const cur = $(`#pal-opt-${sel}`);
+        if (cur) cur.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
     }
     function filter() {
       const q = input.value.trim().toLowerCase();
@@ -453,13 +471,19 @@
     }
     function show() {
       lastFocus = document.activeElement;
+      pal.hidden = false;
       pal.classList.add('open');
+      document.body.classList.add('locked');
+      opener && opener.setAttribute('aria-expanded', 'true');
       input.value = '';
       filter();
       setTimeout(() => input.focus(), 10);
     }
     function hide() {
       pal.classList.remove('open');
+      pal.hidden = true;
+      document.body.classList.remove('locked');
+      opener && opener.setAttribute('aria-expanded', 'false');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     function choose(i) {
@@ -480,6 +504,7 @@
       if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); render(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + filtered.length) % Math.max(1, filtered.length); render(); }
       else if (e.key === 'Enter') { e.preventDefault(); choose(sel); }
+      else if (e.key === 'Tab') { e.preventDefault(); }
     });
     document.addEventListener('keydown', (e) => {
       const isOpen = pal.classList.contains('open');
