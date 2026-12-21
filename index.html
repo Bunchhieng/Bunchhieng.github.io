@@ -408,13 +408,6 @@
     .ai-tile b { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
     .ai-tile p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
-    /* ---------- Contact ---------- */
-    .contact { text-align: center; padding: clamp(120px, 16vw, 220px) 0 72px; overflow: hidden; }
-    .contact::before { content: ''; position: absolute; left: 50%; top: 30%; width: 900px; height: 600px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(167,139,250,.18), rgba(110,231,183,.06) 60%, transparent); pointer-events: none; }
-    .contact h2 { position: relative; margin: 0; font-size: clamp(56px, 11vw, 180px); line-height: .9; letter-spacing: -0.06em; font-weight: 600; }
-    .contact h2 .serif { font-weight: 400; }
-    .contact .sub { margin: 28px auto 40px; text-align: center; }
-    .contact .ctas { justify-content: center; opacity: 1; animation: none; position: relative; }
     .copy-btn .copied { display: none; }
     .copy-btn.done .copied { display: inline; }
     .copy-btn.done .label { display: none; }
@@ -463,7 +456,8 @@
     <a class="link" href="#work">Work</a>
     <a class="link" href="#about">About</a>
     <a class="link" href="blog.html">Writing</a>
-    <a class="link" href="#contact">Contact</a>
+    <a class="link" href="https://github.com/Bunchhieng" target="_blank" rel="noopener">GitHub</a>
+    <a class="link" href="https://www.linkedin.com/in/bunchhieng/" target="_blank" rel="noopener">LinkedIn</a>
     <button class="kbd-btn" id="open-palette" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="palette">
       <span class="kbd-label">⌘K</span>
       <svg class="menu-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
@@ -491,8 +485,9 @@
         <div class="hero-row">
           <p class="lede">Full-stack engineer in Boston. I ship <b>mobile apps</b>, <b>AI agents</b> and <b>terminal tools</b>.</p>
           <div class="ctas">
-            <a class="btn btn-primary" href="#work">See the work <span class="arr">→</span></a>
-            <a class="btn" href="#contact">Get in touch</a>
+            <button class="btn btn-primary copy-btn" data-email="bunchhieng@gmail.com"><span class="label">Copy my email</span><span class="copied">Copied ✓</span></button>
+            <a class="btn" href="https://www.linkedin.com/in/bunchhieng/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+            <a class="btn" href="https://github.com/Bunchhieng" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
           </div>
         </div>
       </div>
@@ -675,19 +670,6 @@ vm.<span class="f">instantiate</span>(env, info, msg)
       </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="eyebrow mono reveal" style="justify-content:center">Contact</div>
-        <h2 class="reveal">Let's build<br><span class="serif grad-text">something.</span></h2>
-        <p class="sub reveal d1">Got an idea, or a game that needs one more? Say hi.</p>
-        <div class="ctas reveal d2">
-          <button class="btn btn-primary copy-btn" data-email="bunchhieng@gmail.com"><span class="label">Copy my email</span><span class="copied">Copied to clipboard ✓</span></button>
-          <a class="btn" href="https://github.com/Bunchhieng" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-          <a class="btn" href="https://www.linkedin.com/in/bunchhieng/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>

@@ -462,7 +462,6 @@
     const items = [
       { label: 'Selected work', hint: 'Jump', run: go('#work') },
       { label: 'About me', hint: 'Jump', run: go('#about') },
-      { label: 'Get in touch', hint: 'Jump', run: go('#contact') },
       { label: 'Copy my email', hint: 'Action', run: copyEmail },
       { label: 'Read the blog', hint: 'Page', run: open('blog.html', false) },
       { label: 'GitHub', hint: 'Link', run: open('https://github.com/Bunchhieng') },
