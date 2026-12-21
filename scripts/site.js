@@ -31,7 +31,7 @@
     let n = 0, x, y, vx, vy, hx, hy, ph, buckets = [];
     let mx = -9999, my = -9999, radius = 110;
     let running = false, visible = true, raf = 0, t0 = performance.now();
-    let cy = 0;
+    let cy = 0, wordSize = 0, solar = null, tSec = 0;
     const topEl = $('.hero-top'), botEl = $('.hero-bottom');
 
     function build() {
@@ -68,6 +68,8 @@
       cy = bandTop + band / 2;
       // Geist's capitals run from 0.71em above the baseline to just below it.
       o.fillText('Bun', W / 2, cy + fs * 0.355);
+      wordSize = fs;
+      if (solar) solar.layout(W, H, W / 2, cy, wordSize, dpr);
 
       const data = o.getImageData(0, 0, W, H).data;
       const pts = [];
@@ -109,6 +111,8 @@
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
+      // The planets behind "Bun" go first, the ones in front of it go last.
+      if (solar) solar.drawBack(ctx, tSec, reduceMotion);
       for (let b = 0; b < BUCKETS; b++) {
         const list = buckets[b];
         if (!list.length) continue;
@@ -120,9 +124,11 @@
         }
         ctx.fill();
       }
+      if (solar) solar.drawFront(ctx);
     }
 
     function step(now) {
+      tSec = (now - t0) / 1000;
       const t = (now - t0) * 0.0012;
       const r2 = radius * radius;
       for (let i = 0; i < n; i++) {
@@ -215,6 +221,23 @@
       ? Promise.race([document.fonts.load('700 120px Geist'), new Promise((res) => setTimeout(res, 1200))])
       : Promise.resolve();
     fontReady.then(init, init);
+
+    // The solar system is a bonus: load it after the page is up, so it never
+    // holds back the first paint, and skip it quietly if it fails.
+    function loadSolar() {
+      const s = document.createElement('script');
+      s.src = 'scripts/solar.js';
+      s.async = true;
+      s.onload = () => {
+        if (!window.BunSolar) return;
+        solar = window.BunSolar.create(() => { if (!running) draw(); });
+        if (W) solar.layout(W, H, W / 2, cy, wordSize, dpr);
+        if (!running) draw();
+      };
+      document.head.appendChild(s);
+    }
+    const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 400));
+    fontReady.then(() => later(loadSolar, { timeout: 1500 }));
 
     return { burst: () => burst(W / 2, cy, 34) };
   })();

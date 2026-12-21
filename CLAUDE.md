@@ -38,6 +38,7 @@ Deployment happens automatically via GitHub Pages when pushing to the `main` bra
 ### Homepage (`index.html` + `scripts/site.js`)
 
 - **Particle hero**: `site.js` draws the word "Bun" into an offscreen canvas, samples its pixels into particles, and springs them home while the pointer pushes them away. It pauses when the hero is off screen or the tab is hidden, and draws a still frame under `prefers-reduced-motion`.
+- **Solar system**: `scripts/solar.js` is loaded after first paint and draws the eight planets, the Moon, Saturn's rings and a starfield around the word, with "Bun" as the Sun. Planet surfaces are painted procedurally (no image files) in a Web Worker, and planets start at their real positions for today's date. `site.js` calls `drawBack` before the particles and `drawFront` after them.
 - **Scroll-lit statement**: words in `#lit` light up as you scroll; text wrapped in `*asterisks*` gets the gradient.
 - **Cards**: `.card` elements get a cursor spotlight through the `--mx`/`--my` CSS variables.
 - **Command menu**: ⌘K, Ctrl K or `/` opens it; items are the `items` array in `site.js`.
@@ -138,6 +139,7 @@ Media queries and separate UI components for mobile:
 /
 ├── index.html              # Homepage (inline CSS, content)
 ├── scripts/site.js         # Homepage interactions (particles, menu, reveals)
+├── scripts/solar.js        # Solar system around the hero word (lazy-loaded)
 ├── og-image.png            # Social preview image
 ├── browser.html            # Old Chrome-simulator site (easter egg, noindex)
 │                          # Uses scripts/index-app.js (ChromeBrowserSimulator)
