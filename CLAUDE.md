@@ -4,7 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a **personal portfolio and blog website** hosted on GitHub Pages. It's a static site using vanilla JavaScript with no build process required. The main feature is an interactive Chrome browser simulator UI that serves as the portfolio interface.
+This is a **personal portfolio and blog website** hosted on GitHub Pages at bunchhieng.com. It's a static site using vanilla JavaScript with no build process required.
+
+- `index.html` is the homepage: a single dark page with an interactive particle hero (canvas), a bento grid of projects, an about section, a contact section and a ⌘K command menu. Its CSS is inline in the `<head>` and its JavaScript is `scripts/site.js` (no Tailwind, no framework).
+- `browser.html` is the previous site, kept as an easter egg: the Chrome browser simulator described below. It still uses `scripts/index-app.js` and `styles/index-tailwind.generated.css`, and is marked `noindex`.
 
 ## Technology Stack
 
@@ -32,9 +35,19 @@ Deployment happens automatically via GitHub Pages when pushing to the `main` bra
 
 ## Code Architecture
 
-### Main Portfolio Page (`index.html`)
+### Homepage (`index.html` + `scripts/site.js`)
 
-The portfolio uses a **Chrome browser simulator** as its primary UI metaphor. Key architectural components:
+- **Particle hero**: `site.js` draws the word "Bun" into an offscreen canvas, samples its pixels into particles, and springs them home while the pointer pushes them away. It pauses when the hero is off screen or the tab is hidden, and draws a still frame under `prefers-reduced-motion`.
+- **Solar system**: `scripts/solar.js` is loaded after first paint and draws the eight planets, the Moon, Saturn's rings and a starfield around the word, with "Bun" as the Sun. Planet surfaces are painted procedurally (no image files) in a Web Worker, and planets start at their real positions for today's date. `site.js` calls `drawBack` before the particles and `drawFront` after them.
+- **Scroll-lit statement**: words in `#lit` light up as you scroll; text wrapped in `*asterisks*` gets the gradient.
+- **Cards**: `.card` elements get a cursor spotlight through the `--mx`/`--my` CSS variables.
+- **Command menu**: ⌘K, Ctrl K or `/` opens it; items are the `items` array in `site.js`.
+- To add a project, copy an existing `.card` (bento grid) or `.row` (archive list) in `index.html`.
+- `og-image.png` is the social preview image (1200×630).
+
+### Browser edition (`browser.html`)
+
+The old portfolio uses a **Chrome browser simulator** as its primary UI metaphor. Key architectural components:
 
 #### ChromeBrowserSimulator Class
 The main class that orchestrates all browser simulation features:
@@ -46,7 +59,7 @@ The main class that orchestrates all browser simulation features:
 - **Developer Tools**: Built-in DevTools panel with DOM inspector
 
 #### DevTools Panel Architecture
-Located in `index.html` around line 5000+, features:
+Located in `browser.html` and `scripts/index-app.js`, features:
 - **DOM tree viewer**: Recursive rendering of element hierarchy
 - **Element inspector**: Click-to-select elements on the page
 - **Property inspector**: Display dimensions, styles, and attributes
@@ -124,9 +137,12 @@ Media queries and separate UI components for mobile:
 
 ```
 /
-├── index.html              # Main portfolio (7,337 lines)
-│                          # Contains ChromeBrowserSimulator class
-│                          # Includes all portfolio content and logic
+├── index.html              # Homepage (inline CSS, content)
+├── scripts/site.js         # Homepage interactions (particles, menu, reveals)
+├── scripts/solar.js        # Solar system around the hero word (lazy-loaded)
+├── og-image.png            # Social preview image
+├── browser.html            # Old Chrome-simulator site (easter egg, noindex)
+│                          # Uses scripts/index-app.js (ChromeBrowserSimulator)
 │
 ├── blog.html              # Blog system (315 lines)
 │                          # Handles markdown loading and rendering
