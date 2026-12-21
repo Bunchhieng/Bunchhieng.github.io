@@ -219,16 +219,19 @@
     if (!p) return;
     let accent = false;
     const words = p.textContent.trim().split(/\s+/);
-    p.innerHTML = words.map((w) => {
-      let cls = 'w';
+    p.textContent = '';
+    words.forEach((w, i) => {
       let word = w;
       if (word.startsWith('*')) { accent = true; word = word.slice(1); }
       const closes = word.endsWith('*');
       if (closes) word = word.slice(0, -1);
-      if (accent) cls += ' accent';
+      const span = document.createElement('span');
+      span.className = accent ? 'w accent' : 'w';
+      span.textContent = word;
+      if (i) p.appendChild(document.createTextNode(' '));
+      p.appendChild(span);
       if (closes) accent = false;
-      return `<span class="${cls}">${word}</span>`;
-    }).join(' ');
+    });
     const spans = $$('.w', p);
     if (reduceMotion) { spans.forEach((s) => s.classList.add('on')); return; }
     let ticking = false;
