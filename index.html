@@ -199,6 +199,7 @@
     .lede { max-width: 520px; margin: 0; color: var(--muted); font-size: clamp(16px, 1.4vw, 19px); opacity: 0; animation: rise 1s 1.35s var(--ease) forwards; }
     .lede b { color: var(--text); font-weight: 500; }
     .ctas { display: flex; gap: 10px; flex-wrap: wrap; opacity: 0; animation: rise 1s 1.5s var(--ease) forwards; }
+    .ctas .sm { display: none; }
     .btn {
       display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-size: 15px; font-weight: 500;
       border: 1px solid var(--line-2); transition: transform .25s var(--ease), background .25s, border-color .25s, box-shadow .25s;
@@ -217,10 +218,15 @@
       .scroll-cue { display: none; }
       h1.headline { font-size: min(10.4vw, 52px); }
       .hero { min-height: max(100svh, 680px); }
+      .hero-row .ctas { flex-wrap: nowrap; width: 100%; gap: 8px; }
+      .hero-row .ctas .btn { flex: 1 1 0; justify-content: center; padding: 12px 8px; font-size: 14px; gap: 6px; white-space: nowrap; }
+      .ctas .lg { display: none; }
+      .ctas .sm { display: inline; }
     }
     @media (max-width: 380px) {
       .hero { min-height: max(100svh, 760px); }
       .btn { padding: 12px 18px; }
+      .hero-row .ctas .btn { padding: 11px 6px; font-size: 13px; }
     }
 
     /* ---------- Marquee ---------- */
@@ -242,7 +248,7 @@
     .sub { color: var(--muted); max-width: 560px; margin: 0; font-size: 18px; }
 
     /* Statement with scroll-lit words */
-    .statement p { margin: 0; font-size: clamp(28px, 4.1vw, 58px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; max-width: 22ch; }
+    .statement #lit { margin: 0; font-size: clamp(28px, 4.1vw, 58px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; max-width: 22ch; }
     .statement .w { color: rgba(242,242,245,.14); transition: color .35s linear; }
     .statement .w.on { color: var(--text); }
     .statement .w.accent.on { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -370,23 +376,8 @@
     .team .pl { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 600; color: #0a0a0f; transition: transform .5s var(--ease); }
     .team.a .pl { background: var(--mint); } .team.b .pl { background: var(--violet); }
 
-    /* ---------- Archive ---------- */
-    .archive { margin-top: 96px; }
-    .archive h3 { margin: 0 0 18px; font-size: 15px; font-weight: 500; color: var(--muted); }
-    .row { position: relative; display: grid; grid-template-columns: 1.1fr 2fr auto; gap: 24px; align-items: center; padding: 22px 4px; border-top: 1px solid var(--line); transition: padding .35s var(--ease); }
-    .row:last-child { border-bottom: 1px solid var(--line); }
-    .row:hover { padding-left: 16px; }
-    .row b { font-size: clamp(20px, 2vw, 26px); font-weight: 500; letter-spacing: -.02em; }
-    .row span { color: var(--muted); }
-    .row em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
-    .row em svg { width: 14px; height: 14px; transition: transform .35s var(--ease); }
-    .row:hover em { color: var(--text); }
-    .row:hover em svg { transform: rotate(-45deg); }
-    .row::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(167,139,250,.08), transparent 60%); opacity: 0; transition: opacity .35s; pointer-events: none; }
-    .row:hover::before { opacity: 1; }
-    @media (max-width: 720px) { .row { grid-template-columns: 1fr auto; gap: 6px 16px; } .row span { grid-column: 1 / -1; grid-row: 2; font-size: 15px; } }
-
     /* ---------- About / path ---------- */
+    .statement .about-grid { margin-top: clamp(48px, 6vw, 80px); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); }
     @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
     .about-copy p { color: var(--muted); font-size: 19px; margin: 0 0 20px; max-width: 46ch; }
@@ -399,22 +390,15 @@
     .path .now b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .path .now span { color: var(--mint); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 8px; }
     .path .now span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
-    .ai-kit { margin-top: clamp(80px, 10vw, 128px); }
-    .ai-head h3 { margin: 0; font-size: clamp(34px, 4.6vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1.02; }
-    .ai-head p { margin: 18px 0 0; color: var(--muted); font-size: 18px; max-width: 46ch; }
-    .ai-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .ai-tile.card { min-height: 0; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 10px; }
-    .ai-tile span { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
-    .ai-tile b { font-size: 26px; font-weight: 600; letter-spacing: -.03em; }
-    .ai-tile p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .ai-kit { margin-top: clamp(56px, 7vw, 88px); }
+    .ai-head h3 { margin: 0; font-size: clamp(26px, 3vw, 40px); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+    .ai-head p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+    .ai-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .ai-tile.card { min-height: 0; padding: 14px 16px; border-radius: 14px; display: flex; flex-direction: column; gap: 2px; }
+    .ai-tile span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+    .ai-tile b { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+    .ai-tile p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
 
-    /* ---------- Contact ---------- */
-    .contact { text-align: center; padding: clamp(120px, 16vw, 220px) 0 72px; overflow: hidden; }
-    .contact::before { content: ''; position: absolute; left: 50%; top: 30%; width: 900px; height: 600px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(167,139,250,.18), rgba(110,231,183,.06) 60%, transparent); pointer-events: none; }
-    .contact h2 { position: relative; margin: 0; font-size: clamp(56px, 11vw, 180px); line-height: .9; letter-spacing: -0.06em; font-weight: 600; }
-    .contact h2 .serif { font-weight: 400; }
-    .contact .sub { margin: 28px auto 40px; text-align: center; }
-    .contact .ctas { justify-content: center; opacity: 1; animation: none; position: relative; }
     .copy-btn .copied { display: none; }
     .copy-btn.done .copied { display: inline; }
     .copy-btn.done .label { display: none; }
@@ -460,10 +444,11 @@
 
   <nav class="nav" aria-label="Main">
     <a href="#top" class="nav-brand" aria-label="Home"><span class="nav-dot"></span>bun</a>
-    <a class="link" href="#work">Work</a>
     <a class="link" href="#about">About</a>
+    <a class="link" href="#work">Work</a>
     <a class="link" href="blog.html">Writing</a>
-    <a class="link" href="#contact">Contact</a>
+    <a class="link" href="https://github.com/Bunchhieng" target="_blank" rel="noopener">GitHub</a>
+    <a class="link" href="https://www.linkedin.com/in/bunchhieng/" target="_blank" rel="noopener">LinkedIn</a>
     <button class="kbd-btn" id="open-palette" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="palette">
       <span class="kbd-label">⌘K</span>
       <svg class="menu-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
@@ -489,10 +474,11 @@
           <span class="line"><span>people <span class="serif grad-text">actually</span> use.</span></span>
         </h1>
         <div class="hero-row">
-          <p class="lede">Full-stack engineer in Boston. I ship <b>mobile apps</b>, <b>AI agents</b> and <b>terminal tools</b>, usually to fix a problem I ran into myself.</p>
+          <p class="lede">Full-stack engineer in Boston. I ship <b>mobile apps</b>, <b>AI agents</b> and <b>terminal tools</b>.</p>
           <div class="ctas">
-            <a class="btn btn-primary" href="#work">See the work <span class="arr">→</span></a>
-            <a class="btn" href="#contact">Get in touch</a>
+            <button class="btn btn-primary copy-btn" data-email="bunchhieng@gmail.com"><span class="label"><span class="lg">Copy my email</span><span class="sm">Email</span></span><span class="copied">Copied ✓</span></button>
+            <a class="btn" href="https://www.linkedin.com/in/bunchhieng/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+            <a class="btn" href="https://github.com/Bunchhieng" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
           </div>
         </div>
       </div>
@@ -507,16 +493,46 @@
       </div>
     </div>
 
-    <!-- ================= STATEMENT ================= -->
-    <section class="section statement" aria-label="Introduction">
+    <!-- ================= ABOUT ================= -->
+    <section class="section statement" id="about" aria-label="About">
       <div class="wrap">
         <div class="eyebrow mono reveal">Hi, I'm Bun</div>
-        <p id="lit">I've shipped smart-contract tooling that runs in your browser, a pickup-sports app that lives on two app stores, and a pile of terminal tools built around how I work. I like small teams, short feedback loops and code that's boring in the best way. *It just works.*</p>
+        <p id="lit">Smart-contract tools in your browser. A sports app on two app stores. Terminal tools for how I work. *It just works.*</p>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p class="reveal">I'm <b>Bunchhieng Soth</b>. I care about the whole product, from the API to the button you tap.</p>
+            <p class="reveal d1">Fully <b>AI-pilled</b>. Off the keyboard, I'm on a soccer pitch.</p>
+          </div>
+          <div>
+            <div class="eyebrow mono reveal">Where I've worked</div>
+            <ul class="path">
+              <li class="now reveal"><b>StayAI</b><span>Now</span></li>
+              <li class="reveal d1"><b>Klaviyo</b><span>Software engineer</span></li>
+              <li class="reveal d2"><b>TapResearch</b><span>Full-stack engineer</span></li>
+              <li class="reveal d3"><b>Terran One</b><span>CosmWasm developer tooling</span></li>
+            </ul>
+          </div>
+        </div>
 
         <div class="stats">
-          <div class="stat reveal"><div class="n"><span data-count="2">0</span></div><div class="l">app stores with my team's app live on them</div></div>
-          <div class="stat reveal d1"><div class="n"><span data-count="25">0</span>+</div><div class="l">open-source repos, from CLIs to terminal UIs</div></div>
-          <div class="stat reveal d2"><div class="n"><span data-count="4">0</span></div><div class="l">AI tools in my daily kit, from Claude Code to t3code</div></div>
+          <div class="stat reveal"><div class="n"><span data-count="2">0</span></div><div class="l">app stores, live</div></div>
+          <div class="stat reveal d1"><div class="n"><span data-count="25">0</span>+</div><div class="l">open-source repos</div></div>
+          <div class="stat reveal d2"><div class="n"><span data-count="4">0</span></div><div class="l">AI tools, open all day</div></div>
+        </div>
+
+        <div class="ai-kit">
+          <div class="ai-head">
+            <div class="eyebrow mono reveal">How I build now</div>
+            <h3 class="reveal">AI-pilled, <span class="serif grad-text">every single day.</span></h3>
+            <p class="reveal d1">These four are always open.</p>
+          </div>
+          <div class="ai-grid">
+            <div class="ai-tile card reveal"><span class="mono">Anthropic</span><b>Claude Code</b><p>Coding agent in the terminal.</p></div>
+            <div class="ai-tile card reveal d1"><span class="mono">xAI</span><b>Grok</b><p>xAI's real-time assistant.</p></div>
+            <div class="ai-tile card reveal d2"><span class="mono">Google</span><b>Antigravity</b><p>Google's agent-first IDE.</p></div>
+            <div class="ai-tile card reveal d3"><span class="mono">T3</span><b>t3code</b><p>Desktop app for coding agents.</p></div>
+          </div>
         </div>
       </div>
     </section>
@@ -529,7 +545,6 @@
             <div class="eyebrow mono reveal">Selected work</div>
             <h2 class="big reveal">Things I've <span class="serif grad-text">shipped.</span></h2>
           </div>
-          <p class="sub reveal d1">Real products, real users, and the tools I built to keep myself fast.</p>
         </div>
 
         <div class="bento">
@@ -540,7 +555,7 @@
               <div class="feature-copy">
                 <div class="card-top"><span class="tag hot">Mobile · Live on iOS &amp; Android</span></div>
                 <h3>GoPikup</h3>
-                <p>Pickup sports without the group-chat chaos. Find a game nearby, grab a spot and settle up with the host. Built with my team and shipped to the App Store and Google Play.</p>
+                <p>Pickup sports without the group-chat chaos. Built with my team, live on iOS and Android.</p>
                 <div class="stack"><span>React Native</span><span>Expo</span><span>Next.js</span><span>Supabase</span></div>
               </div>
               <div class="phone-wrap" aria-hidden="true">
@@ -559,7 +574,7 @@
             <a class="cover" href="https://github.com/hyperweb-io/cosmwasm-vm-js" target="_blank" rel="noopener" aria-label="CosmWasm VM JS on GitHub"></a>
             <div class="card-top"><span class="tag">Web3 · Open source</span><span class="star"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>45</span></div>
             <h3>CosmWasm VM JS</h3>
-            <p>Run CosmWasm smart contracts in Node.js and the browser. No chain, no node, just JavaScript.</p>
+            <p>Run CosmWasm contracts in Node or the browser. No chain needed.</p>
             <div class="code"><span class="k">const</span> vm = <span class="k">new</span> <span class="f">VMInstance</span>(backend)
 <span class="k">await</span> vm.<span class="f">build</span>(wasm)
 vm.<span class="f">instantiate</span>(env, info, msg)
@@ -571,7 +586,7 @@ vm.<span class="f">instantiate</span>(env, info, msg)
             <a class="cover" href="https://github.com/hyperweb-io/cw-simulate-ui" target="_blank" rel="noopener" aria-label="CW Simulate UI on GitHub"></a>
             <div class="card-top"><span class="tag">Web3 · Dev tool</span><span class="star"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>17</span></div>
             <h3>CW Simulate UI</h3>
-            <p>A web app for testing and debugging CosmWasm contracts, right in the browser, before they ever touch a real chain.</p>
+            <p>Test and debug CosmWasm contracts in the browser.</p>
             <div class="stack"><span>TypeScript</span><span>React</span><span>WebAssembly</span></div>
           </article>
 
@@ -579,16 +594,16 @@ vm.<span class="f">instantiate</span>(env, info, msg)
           <article class="card c-d reveal">
             <div class="card-top"><span class="tag">CLI &amp; TUI · Go and Rust</span></div>
             <h3>I live in the terminal.</h3>
-            <p>So I build for it. Small, fast tools that do one job well.</p>
+            <p>Small, fast tools that do one job well.</p>
             <div class="term" aria-hidden="true">
               <div class="term-bar"><i></i><i></i><i></i></div>
               <div class="term-body" id="term"></div>
             </div>
             <div class="links">
-              <a href="https://github.com/Bunchhieng/hnreader" target="_blank" rel="noopener"><b>hnreader</b><span>Hacker News, Reddit and Lobsters from your shell</span><em>Go ↗</em></a>
-              <a href="https://github.com/Bunchhieng/sqr" target="_blank" rel="noopener"><b>sqr</b><span>Keyboard-first TUI for exploring SQLite</span><em>Rust ↗</em></a>
-              <a href="https://github.com/Bunchhieng/rl" target="_blank" rel="noopener"><b>rl</b><span>A read-later list that lives in your terminal</span><em>Go ↗</em></a>
-              <a href="https://github.com/Bunchhieng/hnreader-rs" target="_blank" rel="noopener"><b>hnreader-rs</b><span>hnreader, rewritten in Rust</span><em>Rust ↗</em></a>
+              <a href="https://github.com/Bunchhieng/hnreader" target="_blank" rel="noopener"><b>hnreader</b><span>HN, Reddit and Lobsters in your shell</span><em>Go ↗</em></a>
+              <a href="https://github.com/Bunchhieng/sqr" target="_blank" rel="noopener"><b>sqr</b><span>Keyboard-first SQLite explorer</span><em>Rust ↗</em></a>
+              <a href="https://github.com/Bunchhieng/rl" target="_blank" rel="noopener"><b>rl</b><span>Read-later list for the terminal</span><em>Go ↗</em></a>
+              <a href="https://github.com/Bunchhieng/hnreader-rs" target="_blank" rel="noopener"><b>hnreader-rs</b><span>hnreader, in Rust</span><em>Rust ↗</em></a>
             </div>
           </article>
 
@@ -596,14 +611,14 @@ vm.<span class="f">instantiate</span>(env, info, msg)
           <article class="card c-e reveal d1">
             <div class="card-top"><span class="tag hot">AI · Agents</span></div>
             <h3>Agents that work beside me.</h3>
-            <p>Extensions for the pi coding agent. They research, watch and coach while I keep typing.</p>
+            <p>Extensions for the pi coding agent.</p>
             <div class="orbit" aria-hidden="true">
               <div class="ring r3"><i></i></div><div class="ring r2"><i></i></div><div class="ring r1"><i></i></div><div class="core"></div>
             </div>
             <div class="links">
-              <a href="https://github.com/Bunchhieng/pi-brainbud" target="_blank" rel="noopener"><b>pi-brainbud</b><span>Programming tips in context, without breaking your flow</span><em>TS ↗</em></a>
-              <a href="https://github.com/Bunchhieng/pi-research" target="_blank" rel="noopener"><b>pi-research</b><span>Researches a topic and hands back the synthesis</span><em>AI ↗</em></a>
-              <a href="https://github.com/Bunchhieng/pi-radar" target="_blank" rel="noopener"><b>pi-radar</b><span>Watches the web and surfaces the signals worth knowing</span><em>AI ↗</em></a>
+              <a href="https://github.com/Bunchhieng/pi-brainbud" target="_blank" rel="noopener"><b>pi-brainbud</b><span>Coding tips in context</span><em>TS ↗</em></a>
+              <a href="https://github.com/Bunchhieng/pi-research" target="_blank" rel="noopener"><b>pi-research</b><span>Research, summed up</span><em>AI ↗</em></a>
+              <a href="https://github.com/Bunchhieng/pi-radar" target="_blank" rel="noopener"><b>pi-radar</b><span>Signals from the web</span><em>AI ↗</em></a>
             </div>
           </article>
 
@@ -612,7 +627,7 @@ vm.<span class="f">instantiate</span>(env, info, msg)
             <a class="cover" href="https://bunchhieng.github.io/soccer-draft/" target="_blank" rel="noopener" aria-label="Soccer Draft"></a>
             <div class="card-top"><span class="tag">PWA · Works offline</span></div>
             <h3>Soccer Draft</h3>
-            <p>Splits a pickup crowd into fair teams in seconds. Tap to shuffle.</p>
+            <p>Fair pickup teams in seconds.</p>
             <div class="teams" id="teams" aria-hidden="true"><div class="team a"></div><div class="team b"></div></div>
           </article>
 
@@ -621,83 +636,22 @@ vm.<span class="f">instantiate</span>(env, info, msg)
             <a class="cover" href="blog.html" aria-label="Read the blog"></a>
             <div class="card-top"><span class="tag">Writing</span></div>
             <h3>Notes from the build.</h3>
-            <p>What I learn shipping side projects, tools I can't live without, and the occasional rant.</p>
+            <p>Side projects, tools and the odd rant.</p>
             <div class="stack"><span>Read the blog →</span></div>
           </article>
         </div>
 
-        <div class="archive">
-          <h3 class="reveal">More from the archive</h3>
-          <a class="row reveal" href="https://sportscard360.com" target="_blank" rel="noopener"><b>SportsCard360</b><span>A home for sports card collectors, with live updates.</span><em>Next.js <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-          <a class="row reveal" href="https://toscrypto.com" target="_blank" rel="noopener"><b>TosCrypto</b><span>Product Hunt for US-based crypto projects.</span><em>Next.js <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-          <a class="row reveal" href="https://lowell-soccer.vercel.app" target="_blank" rel="noopener"><b>Lowell Soccer</b><span>Find and organize local soccer games.</span><em>Next.js <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-          <a class="row reveal" href="https://github.com/Bunchhieng/bun-chain" target="_blank" rel="noopener"><b>Bun Chain</b><span>My own Cosmos SDK blockchain, scaffolded with Ignite.</span><em>Cosmos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-          <a class="row reveal" href="https://github.com/Bunchhieng/tic-tac-toe" target="_blank" rel="noopener"><b>Tic-Tac-Toe</b><span>The classic game, as a CosmWasm smart contract.</span><em>Rust <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-          <a class="row reveal" href="https://github.com/Hive-Labs/Wingman" target="_blank" rel="noopener"><b>Wingman</b><span>Plans a great date with AI recommendations.</span><em>JS <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-          <a class="row reveal" href="https://github.com/Bunchhieng/Hawkathon" target="_blank" rel="noopener"><b>Hawkathon</b><span>Recipe recommender powered by sentiment analysis.</span><em>Web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>
-        </div>
       </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
-    <section class="section" id="about" style="padding-top:0">
-      <div class="wrap">
-        <div class="about-grid">
-          <div class="about-copy">
-            <div class="eyebrow mono reveal">About</div>
-            <h2 class="big reveal">Engineer by trade.<br><span class="serif grad-text">Builder by habit.</span></h2>
-            <p class="reveal">I'm <b>Bunchhieng Soth</b>, but everyone calls me Bun. I'm a full-stack engineer in Boston who cares about the whole product: the API, the app, and the moment someone taps the button.</p>
-            <p class="reveal d1">I built developer tooling for smart contracts at <b>Terran One</b>, did product engineering at <b>TapResearch</b> and <b>Klaviyo</b>, and now I'm at <b>StayAI</b>. On the side my team and I ship mobile apps, and I keep a running list of terminal tools I wish existed.</p>
-            <p class="reveal d2">I'm also fully <b>AI-pilled</b>. Claude Code, Grok, Antigravity and t3code are open every day, so the boring parts move fast and I get more time for the parts that need taste.</p>
-            <p class="reveal d3">When I'm not at a keyboard, I'm probably on a soccer pitch.</p>
-          </div>
-          <div>
-            <div class="eyebrow mono reveal">Where I've worked</div>
-            <ul class="path">
-              <li class="now reveal"><b>StayAI</b><span>Now</span></li>
-              <li class="reveal d1"><b>Klaviyo</b><span>Software engineer</span></li>
-              <li class="reveal d2"><b>TapResearch</b><span>Full-stack engineer</span></li>
-              <li class="reveal d3"><b>Terran One</b><span>CosmWasm developer tooling</span></li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="ai-kit">
-          <div class="ai-head">
-            <div class="eyebrow mono reveal">How I build now</div>
-            <h3 class="reveal">AI-pilled, <span class="serif grad-text">every single day.</span></h3>
-            <p class="reveal d1">I lean on AI tools for almost everything I build. These four are always open.</p>
-          </div>
-          <div class="ai-grid">
-            <div class="ai-tile card reveal"><span class="mono">Anthropic</span><b>Claude Code</b><p>An AI coding agent that works right in the terminal.</p></div>
-            <div class="ai-tile card reveal d1"><span class="mono">xAI</span><b>Grok</b><p>xAI's assistant, fast and plugged into what's happening now.</p></div>
-            <div class="ai-tile card reveal d2"><span class="mono">Google</span><b>Antigravity</b><p>Google's agent-first IDE, where agents plan and build alongside you.</p></div>
-            <div class="ai-tile card reveal d3"><span class="mono">T3</span><b>t3code</b><p>An open-source desktop app for running coding agents side by side.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="eyebrow mono reveal" style="justify-content:center">Contact</div>
-        <h2 class="reveal">Let's build<br><span class="serif grad-text">something.</span></h2>
-        <p class="sub reveal d1">Have an idea, a hard problem or a pickup game that needs one more player? Say hi.</p>
-        <div class="ctas reveal d2">
-          <button class="btn btn-primary copy-btn" data-email="bunchhieng@gmail.com"><span class="label">Copy my email</span><span class="copied">Copied to clipboard ✓</span></button>
-          <a class="btn" href="https://github.com/Bunchhieng" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
-          <a class="btn" href="https://www.linkedin.com/in/bunchhieng/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Bunchhieng Soth. Hand-built in Boston, no framework, no build step.</span>
+      <span>© 2026 Bunchhieng Soth. No framework, no build step.</span>
       <span class="clock">Boston <span id="clock">--:--</span></span>
-      <a href="browser.html">Miss the old site? Open the browser-in-a-browser ↗</a>
+      <a href="browser.html">The old site ↗</a>
     </div>
   </footer>
 

@@ -42,7 +42,7 @@ Deployment happens automatically via GitHub Pages when pushing to the `main` bra
 - **Scroll-lit statement**: words in `#lit` light up as you scroll; text wrapped in `*asterisks*` gets the gradient.
 - **Cards**: `.card` elements get a cursor spotlight through the `--mx`/`--my` CSS variables.
 - **Command menu**: ⌘K, Ctrl K or `/` opens it; items are the `items` array in `site.js`.
-- To add a project, copy an existing `.card` (bento grid) or `.row` (archive list) in `index.html`.
+- To add a project, copy an existing `.card` in the bento grid in `index.html`.
 - `og-image.png` is the social preview image (1200×630).
 
 ### Browser edition (`browser.html`)
